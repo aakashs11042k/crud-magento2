@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <!-- Level 1: Main Menu -->
+        <add id="Colan_Task::task_root"
+             title="Task Manager"
+             module="Colan_Task"
+             sortOrder="10"
+             resource="Colan_Task::task_root"/>
+
+        <!-- Level 2: Sub Menu (This is the ID we need) -->
+        <add id="Colan_Task::task_items"
+             title="Manage Tasks"
+             module="Colan_Task"
+             sortOrder="10"
+             parent="Colan_Task::task_root"
+             action="colan_task/task/index"
+             resource="Colan_Task::task_items"/>
+    </menu>
+</config>

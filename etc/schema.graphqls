@@ -1,0 +1,38 @@
+type Task {
+  task_id: Int!
+  task_name: String!
+  task_eta: String
+}
+
+input TaskInput {
+  task_name: String!
+  task_eta: String
+}
+
+type TaskResult {
+  item: Task
+}
+
+type TasksResult {
+  items: [Task!]!
+  total_count: Int!
+}
+
+type Query {
+  task(id: Int!): TaskResult
+    @resolver(class: "Colan\\Task\\Model\\Resolver\\TaskQuery")
+
+  tasks(currentPage: Int = 1, pageSize: Int = 20): TasksResult
+    @resolver(class: "Colan\\Task\\Model\\Resolver\\TasksQuery")
+}
+
+type Mutation {
+  createTask(input: TaskInput!): TaskResult
+    @resolver(class: "Colan\\Task\\Model\\Resolver\\CreateTask")
+
+  updateTask(id: Int!, input: TaskInput!): TaskResult
+    @resolver(class: "Colan\\Task\\Model\\Resolver\\UpdateTask")
+
+  deleteTask(id: Int!): Boolean
+    @resolver(class: "Colan\\Task\\Model\\Resolver\\DeleteTask")
+}

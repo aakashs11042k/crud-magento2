@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<listing xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+
+    <argument name="data" xsi:type="array">
+        <item name="js_config" xsi:type="array">
+            <item name="provider" xsi:type="string">colan_task_task_listing.colan_task_task_listing_data_source</item>
+            <item name="deps" xsi:type="string">colan_task_task_listing.colan_task_task_listing_data_source</item>
+        </item>
+        <item name="spinner" xsi:type="string">colan_task_task_columns</item>
+        
+        <!-- Buttons Configuration -->
+        <item name="buttons" xsi:type="array">
+            <item name="add" xsi:type="array">
+                <item name="name" xsi:type="string">add</item>
+                <item name="label" xsi:type="string" translate="true">Add New Task</item>
+                <item name="class" xsi:type="string">primary</item>
+                <item name="url" xsi:type="string">*/*/new</item>
+            </item>
+        </item>
+    </argument>
+
+    <dataSource name="colan_task_task_listing_data_source">
+        <argument name="dataProvider" xsi:type="configurableObject">
+            <argument name="class" xsi:type="string">Colan\Task\Ui\Component\Listing\DataProvider</argument>
+            <argument name="name" xsi:type="string">colan_task_task_listing_data_source</argument>
+            <argument name="primaryFieldName" xsi:type="string">task_id</argument>
+            <argument name="requestFieldName" xsi:type="string">task_id</argument>
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="component" xsi:type="string">Magento_Ui/js/grid/provider</item>
+                    <item name="update_url" xsi:type="url" path="mui/index/render"/>
+                    <item name="storageConfig" xsi:type="array">
+                        <item name="indexField" xsi:type="string">task_id</item>
+                    </item>
+                </item>
+            </argument>
+        </argument>
+    </dataSource>
+
+    <listingToolbar name="listing_top">
+        <bookmark name="bookmarks"/>
+        <columnsControls name="columns_controls"/>
+        <filterSearch name="fulltext"/>
+        <filters name="listing_filters"/>
+        <paging name="listing_paging"/>
+    </listingToolbar>
+
+    <columns name="colan_task_task_columns">
+        <selectionsColumn name="ids">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="indexField" xsi:type="string">task_id</item>
+                </item>
+            </argument>
+        </selectionsColumn>
+
+        <column name="task_id">
+            <settings>
+                <label translate="true">ID</label>
+                <sorting>asc</sorting>
+            </settings>
+        </column>
+
+        <column name="task_name">
+            <settings>
+                <label translate="true">Task Name</label>
+                <filter>text</filter>
+            </settings>
+        </column>
+
+        <!-- FIXED: Removed invalid <component> tag from settings -->
+        <column name="task_eta" class="Magento\Ui\Component\Listing\Columns\Date">
+            <settings>
+                <label translate="true">ETA</label>
+                <filter>dateRange</filter>
+                <dataType>date</dataType>
+            </settings>
+        </column>
+
+        <actionsColumn name="actions" class="Colan\Task\Ui\Component\Listing\Column\TaskActions">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="indexField" xsi:type="string">task_id</item>
+                    <item name="urlEntityParamName" xsi:type="string">task_id</item>
+                </item>
+            </argument>
+        </actionsColumn>
+    </columns>
+</listing>

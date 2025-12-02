@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="task_manage" resource="default" engine="innodb" comment="Task Manage">
+        <column xsi:type="int" name="task_id" nullable="false" identity="true" unsigned="true" comment="Task ID"/>
+        <column xsi:type="varchar" name="task_name" length="255" nullable="false" comment="Task Name"/>
+        <column xsi:type="datetime" name="task_eta" nullable="true" comment="Task ETA"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="task_id"/>
+        </constraint>
+        <index referenceId="TASK_MANAGE_TASK_NAME" indexType="btree">
+            <column name="task_name"/>
+        </index>
+    </table>
+</schema>
